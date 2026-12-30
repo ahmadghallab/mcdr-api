@@ -45,6 +45,7 @@ export const modules = [
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'uploads'),
       serveRoot: '/uploads',
+      serveStaticOptions: { index: false, dotfiles: 'deny' },
     }),
     ...modules,
   ],

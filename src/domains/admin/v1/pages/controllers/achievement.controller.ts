@@ -1,18 +1,23 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { AchievementService } from '../services/achievement.service';
 import { CreateAchievementDto } from '../dto/create-achievement.dto';
 import { UpdateAchievementDto } from '../dto/update-achievement.dto';
+import { ReorderDto } from '../../reorder/reorder.dto';
 
 @Controller('achievements')
 export class AchievementController {
-  constructor(
-    private readonly achievementService: AchievementService,
-  ) {}
+  constructor(private readonly achievementService: AchievementService) {}
 
   @Post()
-  create(
-    @Body() CreateAchievementDto: CreateAchievementDto
-  ) {
+  create(@Body() CreateAchievementDto: CreateAchievementDto) {
     return this.achievementService.create(CreateAchievementDto);
   }
 
@@ -22,15 +27,21 @@ export class AchievementController {
   }
 
   @Get(':id')
-  findOne(
-    @Param('id') id: string
-  ) {
+  findOne(@Param('id') id: string) {
     return this.achievementService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateAchievementDto: UpdateAchievementDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateAchievementDto: UpdateAchievementDto,
+  ) {
     return this.achievementService.update(+id, updateAchievementDto);
+  }
+
+  @Post('reorder')
+  reorder(@Body() dto: ReorderDto) {
+    return this.achievementService.reorder(dto);
   }
 
   @Delete(':id')

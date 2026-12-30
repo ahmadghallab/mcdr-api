@@ -224,6 +224,7 @@ export class PagesService {
   async findAchievements(lang: string): Promise<LocalizedAchievement[]> {
     const achievements = await this.achievementRepository.find({
       where: isPublished(),
+      order: ORDER_BY_ORDER_ASC
     });
 
     const responseData = achievements.map((award) => ({
